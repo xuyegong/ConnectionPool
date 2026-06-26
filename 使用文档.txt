@@ -1,0 +1,17 @@
+1.启动服务器
+在vs环境下打开项目直接运行
+
+2.客户端
+（1）终端运行命令生成client程序
+g++ -std=c++11 -pthread -o client client.cpp
+或 make client(使用makefile文件）
+
+（2）运行client程序
+./client 192.168.1.100 8888 10 "ADD|C++ Primer|Stanley|2025-01-01"(./clent 服务器ip 服务器端口 执行线程数 "执行操作")
+
+3.操作命令
+./client 192.168.1.100 8888 10          # 10个线程同时 VIEW_ALL(用来测试多并发组件)
+./client 192.168.1.100 8888 1   VIEW_ONE|1       #查找编号为1的书籍信息
+./client 192.168.1.100 8888 5  ADD|title|author|2025-01-01       #5个线程都添加这条书籍信息
+./client 192.168.1.100 8888 1  MODIFY|1|new_title|new_author|2025-06-01              #修改编号为1的书籍信息
+./client 192.168.1.100 8888 1  DELETE|3                    #删除编号为3的书籍信息
